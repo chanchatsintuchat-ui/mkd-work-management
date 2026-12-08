@@ -152,11 +152,144 @@ function calendarPage(){let days='อา จ อ พ พฤ ศ ส'.split(' ');
 function notifications(){return head('Notifications','ศูนย์รวมการแจ้งเตือนของคุณ')+`<div class="card"><h3>การแจ้งเตือนล่าสุด</h3>${[['⏰','Deadline ในอีก 2 วัน','Chic Modeling · Artwork โปรโมชันชุดใหม่','วันนี้ 09:00'],['✓','มีงานส่งตรวจ QC','Window Home · คลิปแนะนำสินค้า','วันนี้ 08:30'],['♙','มีการมอบหมายงาน','Client A · Report ประจำเดือน','เมื่อวาน'],['⚠','การเชื่อมต่อชีทสำเร็จ','Chic Modeling · อ่านข้อมูลล่าสุดแล้ว','เมื่อวาน']].map(n=>`<div class="notice"><div class="nicon">${n[0]}</div><div><b>${n[1]}</b><div>${n[2]}</div><small class="muted">${n[3]}</small></div></div>`).join('')}</div>`}
 function reports(){return head('Reports','รายงานภาพรวมงานและการกระจายงานในทีม')+`<div class="grid kpis">${[['งานทั้งหมด','156'],['เสร็จสิ้น','98'],['รอติดตาม','58']].map(x=>`<div class="card"><small class="muted">${x[0]}</small><h2>${x[1]}</h2></div>`).join('')}</div><div class="card"><h3>ปริมาณงานตามผู้รับผิดชอบ</h3>${[['Pek',32],['Dew',28],['Apple',24],['Preview',22],["P’Vandar",18]].map(x=>`<div class="statusrow"><span style="width:90px">${x[0]}</span><div class="bar"><i style="width:${x[1]/32*100}%"></i></div><b>${x[1]}</b></div>`).join('')}</div>`}
 function assignment(){return head('Team Assignment','กำหนดผู้ดูแลลูกค้าและประเภทงาน · Admin Only','<button class="btn primary" onclick="showToast(\\'ตัวอย่าง: เพิ่มการมอบหมาย\\')">＋ เพิ่มการมอบหมาย</button>')+`<div class="card"><h3>การมอบหมายทีม</h3>${[['Chic Modeling','Pek','Artwork'],['Chic Modeling','Preview','Content Plan'],['Window Home','Dew','Video / Reels'],['Window Home','Apple','Artwork'],['Lucky Kitchen','Apple','Artwork'],['KOLEC','Preview','Content Plan']].map(x=>`<div class="listitem"><div><b>${x[0]}</b><div class="muted">${x[2]}</div></div><span class="tag green">${x[1]}</span></div>`).join('')}</div>`}
-function users(){return head('User Management','จัดการบัญชี Admin และ Team · Admin Only','<button class="btn primary" onclick="showToast(\\'ตัวอย่าง: เพิ่มสมาชิกใหม่\\')">＋ เพิ่มสมาชิก</button>')+`<div class="card">${[['Admin','admin@mkd.com','Admin'],['Preview','preview@mkd.com','Team'],['Pek','pek@mkd.com','Team'],['Dew','dew@mkd.com','Team'],['Apple','apple@mkd.com','Team'],["P’Vandar",'vandar@mkd.com','Team']].map((x,i)=>`<div class="listitem"><div class="person"><div class="avatar">${x[0][0]}</div><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div></div><span class="tag ${i===0?'orange':'gray'}">${x[2]}</span></div>`).join('')}</div>`}
+
+function users(){
+ return head('User Management','จัดการบัญชีผู้ใช้งาน · Admin Only',
+ `<button class="btn primary" onclick="openUserCreate()">＋ เพิ่มผู้ใช้งาน</button>`)
+ + `<div class="grid kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px">
+   <div class="card kpi"><div class="kpiicon">♙</div><div><small>ผู้ใช้งานทั้งหมด</small><strong id="umTotal">—</strong></div></div>
+   <div class="card kpi"><div class="kpiicon">✓</div><div><small>เปิดใช้งาน</small><strong id="umActive">—</strong></div></div>
+   <div class="card kpi"><div class="kpiicon">↻</div><div><small>รอเปลี่ยนรหัสผ่าน</small><strong id="umReset">—</strong></div></div>
+   <div class="card kpi"><div class="kpiicon">⊘</div><div><small>ถูกระงับ</small><strong id="umSuspended">—</strong></div></div>
+ </div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+   <div><h3 style="margin:0">บัญชีผู้ใช้งาน</h3><div class="muted" style="font-size:11px;margin-top:4px">ข้อมูลจริงจาก Supabase Auth + profiles</div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <input id="umSearch" placeholder="ค้นหาชื่อหรืออีเมล..." oninput="filterUserRows()" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:210px">
+    <select id="umRoleFilter" onchange="filterUserRows()" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px"><option value="">ทุก Role</option><option value="admin">Admin</option><option value="team">Team</option></select>
+    <select id="umStatusFilter" onchange="filterUserRows()" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px"><option value="">ทุกสถานะ</option><option value="active">ใช้งาน</option><option value="inactive">ระงับ</option></select>
+    <button class="btn" onclick="loadUserManagement()">↻ รีเฟรช</button>
+   </div>
+  </div>
+  <div id="umFeedback" class="notice" style="margin-bottom:12px"><div class="nicon">i</div><div><b>กำลังโหลดข้อมูล</b></div></div>
+  <div style="overflow-x:auto"><table class="table" style="width:100%;border-collapse:collapse;min-width:760px">
+   <thead><tr><th>ผู้ใช้งาน</th><th>Email</th><th>Team</th><th>Role</th><th>สถานะ</th><th>Last Sign In</th><th>จัดการ</th></tr></thead>
+   <tbody id="umRows"><tr><td colspan="7" style="padding:24px;text-align:center">กำลังโหลด...</td></tr></tbody>
+  </table></div>
+ </div>
+ <div id="umModal" style="position:fixed;inset:0;background:#102a2080;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px">
+  <div class="card" style="width:min(480px,100%);background:#fff;max-height:90vh;overflow:auto">
+   <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="umModalTitle">เพิ่มผู้ใช้งาน</h3><button class="btn" onclick="closeUserCreate()">✕</button></div>
+   <input id="umEditId" type="hidden">
+   <label>Email</label><input id="umNewEmail" type="email" placeholder="name@company.com" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
+   <label>ชื่อ-นามสกุล</label><input id="umNewName" placeholder="ชื่อสมาชิก" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
+   <label>ทีม</label><input id="umNewTeam" placeholder="Marketing / Creative / Web / Content" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px">
+   <label>Role</label><select id="umNewRole" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px"><option value="team">Team</option><option value="admin">Admin</option></select>
+   <div id="umCreatePasswordWrap"><label>รหัสผ่านเริ่มต้น</label><input id="umNewPassword" type="password" autocomplete="new-password" placeholder="อย่างน้อย 12 ตัวอักษร" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px"></div>
+   <button id="umSaveBtn" class="btn primary" style="width:100%" onclick="saveUser()">บันทึกผู้ใช้</button>
+   <p class="muted" style="font-size:10px;margin-top:10px">การดำเนินการทั้งหมดตรวจสิทธิ์ Admin ที่ Edge Function ฝั่ง Server</p>
+  </div>
+ </div>`;
+}
+let umUsers=[];
+async function callAdminFunction(action,payload={}){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session) throw new Error('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่');
+ const {data,error}=await sb.functions.invoke('admin-users',{body:{action,...payload}});
+ if(error) throw new Error(error.message||'เรียก Admin API ไม่สำเร็จ');
+ if(data?.error) throw new Error(data.error);
+ return data;
+}
+async function loadUserManagement(){
+ const rows=document.getElementById('umRows'), feedback=document.getElementById('umFeedback');
+ if(!rows)return;
+ rows.innerHTML='<tr><td colspan="7" style="padding:24px;text-align:center">กำลังโหลด...</td></tr>';
+ try{
+  if(currentProfile?.role!=='admin') throw new Error('หน้านี้อนุญาตเฉพาะ Admin');
+  const result=await callAdminFunction('list');
+  umUsers=result.users||[];
+  document.getElementById('umTotal').textContent=umUsers.length;
+  document.getElementById('umActive').textContent=umUsers.filter(x=>x.is_active).length;
+  document.getElementById('umSuspended').textContent=umUsers.filter(x=>!x.is_active).length;
+  document.getElementById('umReset').textContent=umUsers.filter(x=>x.force_password_change).length;
+  feedback.innerHTML='<div class="nicon">✓</div><div><b>โหลดข้อมูลผู้ใช้จาก Supabase สำเร็จ</b><div class="muted">ข้อมูลจาก Auth และ profiles</div></div>';
+  filterUserRows();
+ }catch(e){
+  feedback.innerHTML='<div class="nicon">!</div><div><b>โหลดข้อมูลไม่สำเร็จ</b><div class="muted">'+escapeHtml(e.message)+'</div></div>';
+  rows.innerHTML='<tr><td colspan="7" style="padding:24px;text-align:center">ไม่สามารถอ่านข้อมูลได้</td></tr>';
+ }
+}
+function filterUserRows(){
+ const q=(document.getElementById('umSearch')?.value||'').toLowerCase();
+ const role=document.getElementById('umRoleFilter')?.value||'';
+ const status=document.getElementById('umStatusFilter')?.value||'';
+ const filtered=umUsers.filter(u=>{
+  const s=(u.display_name||'').toLowerCase()+' '+(u.email||'').toLowerCase();
+  return (!q||s.includes(q))&&(!role||u.role===role)&&(!status||(status==='active'?u.is_active:!u.is_active));
+ });
+ const rows=document.getElementById('umRows'); if(!rows)return;
+ if(!filtered.length){rows.innerHTML='<tr><td colspan="7" style="padding:24px;text-align:center">ไม่พบผู้ใช้งาน</td></tr>';return;}
+ rows.innerHTML=filtered.map(u=>`<tr>
+ <td><b>${escapeHtml(u.display_name||'—')}</b><div class="muted" style="font-size:10px">${escapeHtml(String(u.id).slice(0,8))}</div></td>
+ <td>${escapeHtml(u.email||'—')}</td><td>${escapeHtml(u.team||'—')}</td>
+ <td><span class="tag ${u.role==='admin'?'orange':'gray'}">${escapeHtml(u.role||'team')}</span></td>
+ <td><span class="tag ${u.is_active?'green':'red'}">${u.is_active?'ใช้งาน':'ระงับ'}</span></td>
+ <td>${u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString('th-TH'):'—'}</td>
+ <td><div style="display:flex;gap:5px;flex-wrap:wrap">
+ <button class="btn" onclick="editUser('${u.id}')">แก้ไข</button>
+ <button class="btn" onclick="resetUserPassword('${u.id}')">Reset</button>
+ <button class="btn" onclick="toggleUser('${u.id}',${!u.is_active})">${u.is_active?'ระงับ':'เปิดใช้'}</button>
+ </div></td></tr>`).join('');
+}
+function openUserCreate(){
+ document.getElementById('umModalTitle').textContent='เพิ่มผู้ใช้งาน';
+ document.getElementById('umEditId').value='';
+ ['umNewEmail','umNewName','umNewTeam','umNewPassword'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('umNewEmail').disabled=false;
+ document.getElementById('umCreatePasswordWrap').style.display='block';
+ document.getElementById('umModal').style.display='flex';
+}
+function closeUserCreate(){document.getElementById('umModal').style.display='none';}
+function editUser(id){
+ const u=umUsers.find(x=>x.id===id); if(!u)return;
+ document.getElementById('umModalTitle').textContent='แก้ไขบัญชีผู้ใช้';
+ document.getElementById('umEditId').value=id;
+ document.getElementById('umNewEmail').value=u.email||'';
+ document.getElementById('umNewEmail').disabled=true;
+ document.getElementById('umNewName').value=u.display_name||'';
+ document.getElementById('umNewTeam').value=u.team||'';
+ document.getElementById('umNewRole').value=u.role||'team';
+ document.getElementById('umCreatePasswordWrap').style.display='none';
+ document.getElementById('umModal').style.display='flex';
+}
+async function saveUser(){
+ const id=document.getElementById('umEditId').value;
+ const payload={email:document.getElementById('umNewEmail').value.trim(),display_name:document.getElementById('umNewName').value.trim(),team:document.getElementById('umNewTeam').value.trim(),role:document.getElementById('umNewRole').value};
+ const btn=document.getElementById('umSaveBtn'); btn.disabled=true;
+ try{
+  if(id) await callAdminFunction('update',{id,...payload});
+  else {payload.password=document.getElementById('umNewPassword').value; await callAdminFunction('create',payload);}
+  closeUserCreate(); await loadUserManagement(); showToast('บันทึกบัญชีเรียบร้อย');
+ }catch(e){showToast(e.message||'บันทึกไม่สำเร็จ');}
+ finally{btn.disabled=false;}
+}
+async function toggleUser(id,is_active){
+ if(!confirm(is_active?'ยืนยันเปิดใช้งานบัญชีนี้?':'ยืนยันระงับบัญชีนี้?'))return;
+ try{await callAdminFunction('set_active',{id,is_active});await loadUserManagement();showToast('อัปเดตสถานะแล้ว');}
+ catch(e){showToast(e.message||'เปลี่ยนสถานะไม่สำเร็จ');}
+}
+async function resetUserPassword(id){
+ const u=umUsers.find(x=>x.id===id); if(!u)return;
+ if(!confirm('ส่งลิงก์รีเซ็ตรหัสผ่านไปยัง '+u.email+' ใช่หรือไม่?'))return;
+ try{await callAdminFunction('reset_password',{id});showToast('ส่งคำขอรีเซ็ตรหัสผ่านแล้ว');}
+ catch(e){showToast(e.message||'ส่งลิงก์ไม่สำเร็จ');}
+}
+
 function sheets(){return head('Google Sheets Integration','เชื่อมต่อ Google Sheets แบบอ่านข้อมูลเท่านั้น (Read Only)','<button class="btn primary" onclick="showToast(\\'Demo: เปิดฟอร์มเพิ่มชีท\\')">＋ Add Google Sheets</button>')+`<div class="card"><h3>Connected Sheets</h3>${[['Chic Modeling','เชื่อมต่อแล้ว · อ่านข้อมูลล่าสุด'],['Window Home','เชื่อมต่อแล้ว · อ่านข้อมูลล่าสุด'],['Lucky Kitchen','รอการตั้งค่า']].map((x,i)=>`<div class="listitem"><div class="person"><div class="kpiicon">▤</div><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div></div><span class="tag ${i===2?'orange':'green'}">${i===2?'Pending':'Read Only'}</span></div>`).join('')}<p class="muted">แอปไม่สามารถแก้ไขหรือลบข้อมูลใน Google Sheets ได้</p></div>`}
 function dropdowns(){return head('Dropdown Settings','จัดการตัวเลือก Global · Admin Only')+`<div class="grid panelgrid">${[['Assignee','Preview · Pek · Dew · Apple · P’Vandar'],['Work Type','Content Plan · Artwork · VDO · Report'],['Media Type','Video · Artwork · Story · Reels'],['Content Type','Shop · Engagement · Awareness · Review'],['Task Status','Planning · In Progress · Ready for QC · Approved']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn" onclick="showToast('ตัวอย่างจัดการ '+ '${x[0]}')">จัดการตัวเลือก</button></div>`).join('')}</div>`}
 function permissions(){return head('Roles & Permissions','เปิด–ปิดสิทธิ์รายบุคคล · Admin Only')+`<div class="card"><h3>กำหนดสิทธิ์สมาชิก</h3>${[['Pek','ดู Dashboard',true],['Pek','ดู Reports',true],['Pek','จัดการ Team Assignment',false],['Dew','ดู Reports',false],['Apple','ดู Calendar',true],['Preview','ดูข้อมูลทุกลูกค้า',true]].map(x=>`<div class="listitem"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><input class="switch" type="checkbox" ${x[2]?'checked':''} onchange="showToast('บันทึกตัวอย่างการเปลี่ยนสิทธิ์')"></div>`).join('')}</div>`}
-function render(page){current=page;document.getElementById('crumb').textContent=pages[page]||'Menu';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let f={dashboard,tasks:tasksPage,calendar:calendarPage,notifications,reports,assignment,users,sheets,dropdowns,permissions};document.getElementById('content').innerHTML=(f[page]||dashboard)();if(page==='more'){showToast('เมนูเพิ่มเติมอยู่ในแถบด้านข้างบน PC');render('dashboard')}}
+function render(page){current=page;document.getElementById('crumb').textContent=pages[page]||'Menu';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let f={dashboard,tasks:tasksPage,calendar:calendarPage,notifications,reports,assignment,users,sheets,dropdowns,permissions};document.getElementById('content').innerHTML=(f[page]||dashboard)();if(page==='users')loadUserManagement();if(page==='more'){showToast('เมนูเพิ่มเติมอยู่ในแถบด้านข้างบน PC');render('dashboard')}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.page)));
 function enterApp(){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render('dashboard')}
 function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
