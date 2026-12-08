@@ -1,0 +1,57 @@
+MKD WORK MANAGEMENT — HANDOFF SPECIFICATION
+Version: 0.1 Prototype
+
+PRODUCT PURPOSE
+A work-process monitoring and notification system for MKD Digital Marketing. Google Sheets remains the operational source where staff create and edit work. The app reads Sheets, displays tasks/processes, and notifies users.
+
+NON-NEGOTIABLE RULES
+- Read-only access to Google Sheets. Never write, update, or delete source spreadsheet data.
+- No task creation, task editing, status editing, or task approval inside the app.
+- Task list and process visibility must remain available in the app.
+- Deadline reminders: 2 days before, 1 day before, and on deadline day.
+- Stop deadline reminders when source status indicates task is completed/published.
+- Admin-only approval under current policy.
+- No time tracking or work timer.
+
+USERS
+- One or more Admin accounts.
+- Approximately 10 Team accounts.
+- Individual login for each user.
+- Admin manages accounts and can enable/disable permissions per user.
+- Team can view all clients/tasks by default; additional permissions are configurable by Admin.
+- Team cannot edit Google Sheets through the app.
+
+ADMIN FEATURES
+- Manage users
+- Manage per-user permissions
+- Add/connect Google Sheets
+- Configure client, spreadsheet, tab and column mapping
+- Manage global dropdown values
+- Assign team members to clients and work types (e.g. Content Plan, Artwork, Video, Wording, Ads, Report)
+- View sync and activity logs
+
+APP MODULES
+Dashboard, Task Tracking (read-only), Calendar, Notifications, Reports, Team Assignment, User Management, Google Sheets Integration, Dropdown Settings, Roles & Permissions.
+
+INTEGRATION
+- Admin can add a sheet by URL and select client/tab.
+- Use least-privilege read-only Google authorization.
+- Detect new/changed records and map columns per sheet.
+- Deduplicate records and notifications.
+- Handle sheet access revocation, missing tabs, renamed columns, and sync failures.
+- Record last successful sync, errors and source record identifiers.
+
+NOTIFICATIONS
+In-app, Push and Email:
+- New task
+- Task changed
+- Assignment-related notification
+- QC submission
+- Admin approval
+- Deadline -2 days, -1 day, due today
+- Overdue
+- Sheet connection/sync failure (Admin)
+Avoid duplicate notifications for the same event/recipient.
+
+DELIVERABLE STATUS
+The included ZIP is a responsive front-end prototype only. Backend, database, real authentication, Google connection, scheduler and delivery providers remain to be implemented and tested.
