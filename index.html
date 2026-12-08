@@ -2,51 +2,101 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MKD Work Management | Responsive Foundation v1.0</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>MKD Work Management</title>
 <style>
 :root{--green:#075b43;--green2:#0b9565;--mint:#e9f7f1;--ink:#172522;--muted:#71817b;--line:#e5ece8;--bg:#f5f8f6;--white:#fff;--orange:#f59e0b;--red:#dc5454;--blue:#3985d6;--purple:#8b65c7;--shadow:0 8px 28px rgba(20,55,42,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:252px;background:linear-gradient(160deg,#064b39,#063b32);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 28px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#b8f36a,#0dbb79);display:grid;place-items:center;color:#064b39;font-weight:900;font-size:20px}.brand b{font-size:16px;line-height:1.15}.brand small{display:block;color:#b8d8cb;font-size:11px;margin-top:4px}.navlabel{font-size:10px;letter-spacing:1.2px;color:#8bb9a8;padding:12px 12px 7px}.nav button{width:100%;display:flex;align-items:center;gap:12px;color:#d9eee6;background:transparent;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:13px}.nav button.active,.nav button:hover{background:#0b9565;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff26;padding:15px 8px 0;color:#b8d8cb;font-size:11px}.main{margin-left:252px;width:calc(100% - 252px);padding:22px 26px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px}.search{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;width:250px;color:var(--muted)}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;position:relative}.dot{width:7px;height:7px;background:#e34e4e;border-radius:50%;position:absolute;right:8px;top:7px}.userpill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9f1e6;color:#075b43;font-weight:700}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}.pagehead h1{font-size:25px;margin:0 0 5px}.pagehead p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px}.btn{padding:9px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px}.btn.primary{background:var(--green2);border-color:var(--green2);color:#fff}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.kpi{display:flex;gap:12px;align-items:center}.kpiicon{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green2);font-size:18px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:24px;margin-top:2px}.two{grid-template-columns:1.15fr 1fr 1fr;margin-bottom:15px}.card h3{margin:0 0 13px;font-size:14px}.statusrow{display:flex;align-items:center;gap:8px;font-size:11px;margin:10px 0}.statusrow .bar{height:7px;background:#edf2ef;border-radius:9px;flex:1;overflow:hidden}.statusrow .bar i{display:block;height:100%;border-radius:9px;background:#16a36b}.statusrow b{width:25px;text-align:right}.deadline{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:11px}.datebox{background:#fff0ef;color:#d94c4c;border-radius:9px;padding:6px 8px;text-align:center;min-width:45px;font-weight:700}.datebox small{display:block;font-size:9px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select,.filters input,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;font-size:12px;color:#43534d}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}.table th{text-align:left;background:#f3f8f5;color:#5a6b64;padding:11px 10px;font-weight:700}.table td{padding:12px 10px;border-bottom:1px solid #edf1ef}.table tr:last-child td{border:0}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#eaf4ff;color:#2875bc;font-size:10px}.tag.orange{background:#fff4db;color:#a66b00}.tag.green{background:#e6f7ed;color:#16804e}.tag.purple{background:#f1eaff;color:#7852b2}.tag.gray{background:#eef1f0;color:#64716c}.muted{color:var(--muted)}.panelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.listitem{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.listitem:last-child{border:0}.person{display:flex;align-items:center;gap:9px}.switch{appearance:none;width:34px;height:19px;background:#cbd5d0;border-radius:20px;position:relative;cursor:pointer;vertical-align:middle}.switch:checked{background:#0b9565}.switch:before{content:"";position:absolute;width:15px;height:15px;top:2px;left:2px;background:#fff;border-radius:50%;transition:.15s}.switch:checked:before{left:17px}.hidden{display:none!important}.mobilebar,.mobilemenu{display:none}.notice{padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;font-size:12px}.notice .nicon{width:30px;height:30px;border-radius:10px;background:#fff3e0;display:grid;place-items:center}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:72px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;font-size:10px}.day b{display:block;margin-bottom:7px}.day em{display:block;background:#e8f6ef;color:#08744e;border-radius:5px;padding:3px;margin:3px 0;font-style:normal;overflow:hidden}.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#064b39,#0b9565);padding:20px}.loginbox{background:#fff;border-radius:20px;padding:30px;width:min(390px,100%);box-shadow:0 20px 60px #003b2b55}.loginbox h1{margin:0 0 5px}.loginbox p{color:var(--muted);font-size:12px}.loginbox input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0}.loginbox button{width:100%;margin-top:10px}.toast{position:fixed;bottom:20px;right:20px;background:#173d31;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;display:none;z-index:50}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.two .card:last-child{grid-column:span 2}}
 @media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px 13px 85px}.topbar{margin-bottom:16px}.search{display:none}.pagehead{align-items:flex-start;gap:10px}.pagehead h1{font-size:21px}.pagehead p{font-size:11px}.actions .btn:not(.primary){display:none}.kpis{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:13px;border-radius:13px}.kpi{gap:8px}.kpiicon{width:32px;height:32px}.kpi strong{font-size:20px}.two{grid-template-columns:1fr}.two .card:last-child{grid-column:auto}.panelgrid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}.mobilebar button{background:transparent;color:#6d7d76;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobilebar button.active{color:#08744e;font-weight:700}.mobilebar span{font-size:18px}.mobilemenu{display:block}.filters select{flex:1;min-width:125px}.table{min-width:820px}.userpill .username{display:none}.calendar .day{min-height:55px;padding:5px}.day em{font-size:8px}.topright{gap:6px}}
-</style>
-<style id="mkd-responsive-v1">
-:root{--mkd-green:#075b43;--mkd-bright:#0b9565;--mkd-bg:#f4f7f5;--mkd-line:#e4ece7;--mkd-text:#172522}
-body{background:var(--mkd-bg);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}
-.sidebar{width:260px;transition:width .2s ease}
-.main{margin-left:260px;width:calc(100% - 260px);max-width:1800px;padding:26px 30px 48px}
-.brandmark{width:42px;height:42px;border-radius:14px}
-.nav button{border-radius:11px;padding:12px 13px}
-.nav button.active,.nav button:hover{background:linear-gradient(90deg,#0b9565,#087451)}
-.card{border-radius:17px;padding:19px;box-shadow:0 8px 26px rgba(20,55,42,.05)}
-.pagehead h1{font-size:27px;letter-spacing:-.5px}
-.btn,.iconbtn,.userpill,.search{border-radius:11px}
-.kpiicon{width:42px;height:42px;border-radius:14px}
-.table th{background:#f1f7f3}
-.day{border-radius:11px;min-height:84px}
-.login{background:radial-gradient(circle at 15% 10%,#16835f 0,transparent 35%),linear-gradient(135deg,#062f27,#075b43 58%,#0b9565)}
-.loginbox{border:1px solid #ffffff80;border-radius:23px;padding:36px}
-.mobilebar{box-shadow:0 -5px 20px #153c280b}
-@media(max-width:1100px){
- .sidebar{width:230px}.main{margin-left:230px;width:calc(100% - 230px);padding:22px}
- .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:760px){
- .sidebar{display:none}.main{margin:0;width:100%;padding:15px 13px 90px}
- .topbar{margin-bottom:16px}.search{display:none}
- .pagehead{align-items:flex-start;gap:10px}.pagehead h1{font-size:22px}
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card{padding:14px;border-radius:14px}
- .kpi{gap:8px}.kpiicon{width:34px;height:34px}.kpi strong{font-size:21px}
- .two{grid-template-columns:1fr}.two .card:last-child{grid-column:auto}
- .panelgrid{grid-template-columns:1fr}
- .table{min-width:760px}
- .day{min-height:58px;padding:5px}.day em{font-size:8px}
- .loginbox{padding:28px 23px}
- .userpill .username{display:none}
-}
-</style>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// Supabase Auth integration: preserves v0.1 UI Reference and uses the existing project.
+const SUPABASE_URL = 'https://oeelmgawbtapudyltxss.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1xRPhSJ1qUxsXoswKsiJHw_uIQhUHhc';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null;
+let currentProfile = null;
+const ADMIN_PAGES = new Set(['assignment','users','sheets','dropdowns','permissions']);
 
+function setLoginMessage(message,isError=false){
+ const el=document.getElementById('loginMessage');
+ el.textContent=message;
+ el.style.color=isError?'#c0392b':'';
+}
+async function loadProfile(user){
+ const {data,error}=await sb.from('profiles')
+   .select('id,email,display_name,role,is_active')
+   .eq('id',user.id).single();
+ if(error) throw new Error('อ่านโปรไฟล์ไม่สำเร็จ: '+error.message);
+ if(!data || data.is_active!==true) throw new Error('บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อ Admin');
+ if(!['admin','team'].includes(data.role)) throw new Error('ไม่พบสิทธิ์ผู้ใช้งานที่ถูกต้อง');
+ return data;
+}
+function showAuthenticatedApp(user,profile){
+ currentUser=user; currentProfile=profile;
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ const display=profile.display_name || profile.email || user.email;
+ const nameEl=document.getElementById('usernameLabel');
+ const avatarEl=document.getElementById('userAvatar');
+ if(nameEl) nameEl.textContent=(profile.role==='admin'?'Admin':'Team')+' · '+display;
+ if(avatarEl) avatarEl.textContent=(display||'M').trim().charAt(0).toUpperCase();
+ render('dashboard');
+}
+async function signIn(){
+ const email=document.getElementById('loginUser').value.trim();
+ const password=document.getElementById('loginPass').value;
+ const button=document.getElementById('loginButton');
+ if(!email || !password){setLoginMessage('กรุณากรอกอีเมลและรหัสผ่าน',true);return;}
+ button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ…';
+ setLoginMessage('กำลังตรวจสอบบัญชี…');
+ try{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   const profile=await loadProfile(data.user);
+   showAuthenticatedApp(data.user,profile);
+ }catch(error){
+   await sb.auth.signOut();
+   setLoginMessage(error.message || 'เข้าสู่ระบบไม่สำเร็จ',true);
+ }finally{
+   button.disabled=false; button.textContent='เข้าสู่ระบบ';
+ }
+}
+async function signOut(){
+ await sb.auth.signOut();
+ currentUser=null; currentProfile=null;
+ document.getElementById('app').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+ document.getElementById('loginPass').value='';
+ setLoginMessage('ออกจากระบบแล้ว');
+}
+async function restoreSession(){
+ try{
+   const {data:{session}}=await sb.auth.getSession();
+   if(session?.user){
+     const profile=await loadProfile(session.user);
+     showAuthenticatedApp(session.user,profile);
+   }
+ }catch(error){
+   await sb.auth.signOut();
+   setLoginMessage(error.message || 'กรุณาเข้าสู่ระบบอีกครั้ง',true);
+ }
+}
+sb.auth.onAuthStateChange((event)=>{
+ if(event==='SIGNED_OUT'){currentUser=null;currentProfile=null;}
+});
+restoreSession();
+
+// Protect Admin navigation at UI level. Backend RLS/policies remain mandatory.
+const originalRender = render;
+render = function(page){
+ if(ADMIN_PAGES.has(page) && currentProfile?.role!=='admin'){
+   showToast('เมนูนี้สำหรับ Admin เท่านั้น');
+   return originalRender('dashboard');
+ }
+ return originalRender(page);
+};
+
+</script>
 </head>
 <body>
 <div id="login" class="login">
@@ -70,26 +120,17 @@ body{background:var(--mkd-bg);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sa
  <button data-page="sheets"><span class="ico">▤</span>Google Sheets Integration</button>
  <button data-page="dropdowns"><span class="ico">☷</span>Dropdown Settings</button>
  <button data-page="permissions"><span class="ico">◇</span>Roles & Permissions</button>
- </nav><div class="sidefoot">MKD Digital Marketing<br>Responsive Foundation · v1.0</div>
+ </nav><div class="sidefoot">MKD Digital Marketing<br>UI Reference · Supabase Auth Build</div>
 </aside>
 <main class="main">
- <div class="topbar"><div class="crumb">MKD / <b id="crumb">Dashboard</b></div><div class="topright"><input class="search" placeholder="⌕  ค้นหางาน ลูกค้า หรือผู้รับผิดชอบ"><button class="iconbtn" onclick="showToast('มีการแจ้งเตือนใหม่ 3 รายการ')">♧<i class="dot"></i></button><div class="userpill"><div class="avatar" id="userAvatar">M</div><span class="username" id="usernameLabel">สมาชิก · MKD</span></div><button class="btn" id="logoutButton" onclick="signOut()">ออกจากระบบ</button></div></div>
- <div class="notice" style="background:#fff9e9;border-color:#f2dfad;margin:0 0 14px"><div class="nicon">!</div><div><b>Foundation build — เชื่อมต่อข้อมูลจริงอยู่ระหว่างพัฒนา</b><div class="muted">ตัวเลขและรายการในบางหน้าจอยังเป็นข้อมูลตัวอย่าง ห้ามใช้เป็นรายงานผลจริง</div></div></div><div id="content"></div>
+ <div class="topbar"><div class="crumb">MKD / <b id="crumb">Dashboard</b></div><div class="topright"><input class="search" placeholder="⌕  ค้นหางาน ลูกค้า หรือผู้รับผิดชอบ"><button class="iconbtn" onclick="showToast('มีการแจ้งเตือนใหม่ 3 รายการ')">♧<i class="dot"></i></button><div class="userpill"><div class="avatar">A</div><span class="username">Admin · MKD</span></div></div></div>
+ <div class="notice" style="background:#fff8e8;border-color:#efd99e"><div class="nicon">!</div><div><b>โหมดพัฒนา — ข้อมูลในหน้าจอบางส่วนยังเป็นตัวอย่าง</b><div class="muted">ระบบ Login ใช้ Supabase แต่ Task Sync, รายงาน, สิทธิ์ฝั่ง Backend และการแจ้งเตือนยังต้องพัฒนาให้ครบก่อนใช้งานจริง</div></div></div><div id="content"></div>
 </main>
 <nav class="mobilebar">
  <button class="active" data-page="dashboard"><span>⌂</span>หน้าหลัก</button><button data-page="tasks"><span>☷</span>งาน</button><button data-page="calendar"><span>▦</span>ปฏิทิน</button><button data-page="notifications"><span>♧</span>แจ้งเตือน</button><button data-page="more"><span>☰</span>เมนู</button>
 </nav>
 </div><div class="toast" id="toast"></div>
 <script>
-// Browser-safe Supabase configuration. Publishable key is intended for client use;
-// database access must remain protected by Supabase Auth + RLS policies.
-const SUPABASE_URL = 'https://oeelmgawbtapudyltxss.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1xRPhSJ1qUxsXoswKsiJHw_uIQhUHhc';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser = null;
-let currentProfile = null;
-const ADMIN_PAGES = new Set(['assignment','users','sheets','dropdowns','permissions']);
-
 const tasks=[
  ['Chic Modeling','Artwork โปรโมชันชุดใหม่','Artwork','Pek','In Progress','29 ธ.ค. 2026','26 ธ.ค. 2026'],
  ['Window Home','คลิปแนะนำสินค้า รุ่นใหม่','VDO / Reels','Dew','Ready for QC','30 ธ.ค. 2026','27 ธ.ค. 2026'],
@@ -110,68 +151,13 @@ function tasksPage(){return head('Task Tracking','ติดตามรายก
 function calendarPage(){let days='อา จ อ พ พฤ ศ ส'.split(' ');return head('Calendar','ปฏิทินกำหนดส่งงาน · ธันวาคม 2026')+`<div class="card"><h3>ธันวาคม 2026</h3><div class="calendar">${days.map(d=>`<div class="day"><b>${d}</b></div>`).join('')}${Array.from({length:35},(_,i)=>`<div class="day"><b>${i<4?'':i-3}</b>${i===27?'<em>Chic Modeling</em>':''}${i===28?'<em>Window Home</em>':''}${i===29?'<em>Lucky Kitchen</em>':''}</div>`).join('')}</div></div>`}
 function notifications(){return head('Notifications','ศูนย์รวมการแจ้งเตือนของคุณ')+`<div class="card"><h3>การแจ้งเตือนล่าสุด</h3>${[['⏰','Deadline ในอีก 2 วัน','Chic Modeling · Artwork โปรโมชันชุดใหม่','วันนี้ 09:00'],['✓','มีงานส่งตรวจ QC','Window Home · คลิปแนะนำสินค้า','วันนี้ 08:30'],['♙','มีการมอบหมายงาน','Client A · Report ประจำเดือน','เมื่อวาน'],['⚠','การเชื่อมต่อชีทสำเร็จ','Chic Modeling · อ่านข้อมูลล่าสุดแล้ว','เมื่อวาน']].map(n=>`<div class="notice"><div class="nicon">${n[0]}</div><div><b>${n[1]}</b><div>${n[2]}</div><small class="muted">${n[3]}</small></div></div>`).join('')}</div>`}
 function reports(){return head('Reports','รายงานภาพรวมงานและการกระจายงานในทีม')+`<div class="grid kpis">${[['งานทั้งหมด','156'],['เสร็จสิ้น','98'],['รอติดตาม','58']].map(x=>`<div class="card"><small class="muted">${x[0]}</small><h2>${x[1]}</h2></div>`).join('')}</div><div class="card"><h3>ปริมาณงานตามผู้รับผิดชอบ</h3>${[['Pek',32],['Dew',28],['Apple',24],['Preview',22],["P’Vandar",18]].map(x=>`<div class="statusrow"><span style="width:90px">${x[0]}</span><div class="bar"><i style="width:${x[1]/32*100}%"></i></div><b>${x[1]}</b></div>`).join('')}</div>`}
-function assignment(){return head('Team Assignment','กำหนดผู้ดูแลลูกค้าและประเภทงาน · Admin Only','<button class="btn primary" onclick="showToast(\'ตัวอย่าง: เพิ่มการมอบหมาย\')">＋ เพิ่มการมอบหมาย</button>')+`<div class="card"><h3>การมอบหมายทีม</h3>${[['Chic Modeling','Pek','Artwork'],['Chic Modeling','Preview','Content Plan'],['Window Home','Dew','Video / Reels'],['Window Home','Apple','Artwork'],['Lucky Kitchen','Apple','Artwork'],['KOLEC','Preview','Content Plan']].map(x=>`<div class="listitem"><div><b>${x[0]}</b><div class="muted">${x[2]}</div></div><span class="tag green">${x[1]}</span></div>`).join('')}</div>`}
-function users(){return head('User Management','จัดการบัญชี Admin และ Team · Admin Only','<button class="btn primary" onclick="showToast(\'ตัวอย่าง: เพิ่มสมาชิกใหม่\')">＋ เพิ่มสมาชิก</button>')+`<div class="card">${[['Admin','admin@mkd.com','Admin'],['Preview','preview@mkd.com','Team'],['Pek','pek@mkd.com','Team'],['Dew','dew@mkd.com','Team'],['Apple','apple@mkd.com','Team'],["P’Vandar",'vandar@mkd.com','Team']].map((x,i)=>`<div class="listitem"><div class="person"><div class="avatar">${x[0][0]}</div><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div></div><span class="tag ${i===0?'orange':'gray'}">${x[2]}</span></div>`).join('')}</div>`}
-function sheets(){return head('Google Sheets Integration','ตั้งค่าการเชื่อมต่อ Google Sheets · Read Only')+`<div class="card"><h3>สถานะการเชื่อมต่อ</h3><div class="notice"><div class="nicon">ⓘ</div><div><b>ยังไม่เปิดใช้งาน Google Sheets Sync</b><div class="muted">ต้องพัฒนาและตั้งค่า Sync Service ฝั่ง Server ก่อน ขณะนี้ยังไม่มีการอ่านข้อมูลจริงจาก Google Sheets</div></div></div><div class="listitem"><div><b>Google Sheets</b><div class="muted">Source of Truth · Read Only</div></div><span class="tag orange">รอตั้งค่า</span></div><div class="listitem"><div><b>Supabase</b><div class="muted">Authentication configured · Data integration pending</div></div><span class="tag orange">รอตรวจสอบ</span></div><p class="muted">แอปต้องไม่เขียน แก้ไข หรือลบข้อมูลใน Google Sheets</p></div>`}
+function assignment(){return head('Team Assignment','กำหนดผู้ดูแลลูกค้าและประเภทงาน · Admin Only','<button class="btn primary" onclick="showToast(\\'ตัวอย่าง: เพิ่มการมอบหมาย\\')">＋ เพิ่มการมอบหมาย</button>')+`<div class="card"><h3>การมอบหมายทีม</h3>${[['Chic Modeling','Pek','Artwork'],['Chic Modeling','Preview','Content Plan'],['Window Home','Dew','Video / Reels'],['Window Home','Apple','Artwork'],['Lucky Kitchen','Apple','Artwork'],['KOLEC','Preview','Content Plan']].map(x=>`<div class="listitem"><div><b>${x[0]}</b><div class="muted">${x[2]}</div></div><span class="tag green">${x[1]}</span></div>`).join('')}</div>`}
+function users(){return head('User Management','จัดการบัญชี Admin และ Team · Admin Only','<button class="btn primary" onclick="showToast(\\'ตัวอย่าง: เพิ่มสมาชิกใหม่\\')">＋ เพิ่มสมาชิก</button>')+`<div class="card">${[['Admin','admin@mkd.com','Admin'],['Preview','preview@mkd.com','Team'],['Pek','pek@mkd.com','Team'],['Dew','dew@mkd.com','Team'],['Apple','apple@mkd.com','Team'],["P’Vandar",'vandar@mkd.com','Team']].map((x,i)=>`<div class="listitem"><div class="person"><div class="avatar">${x[0][0]}</div><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div></div><span class="tag ${i===0?'orange':'gray'}">${x[2]}</span></div>`).join('')}</div>`}
+function sheets(){return head('Google Sheets Integration','เชื่อมต่อ Google Sheets แบบอ่านข้อมูลเท่านั้น (Read Only)','<button class="btn primary" onclick="showToast(\\'Demo: เปิดฟอร์มเพิ่มชีท\\')">＋ Add Google Sheets</button>')+`<div class="card"><h3>Connected Sheets</h3>${[['Chic Modeling','เชื่อมต่อแล้ว · อ่านข้อมูลล่าสุด'],['Window Home','เชื่อมต่อแล้ว · อ่านข้อมูลล่าสุด'],['Lucky Kitchen','รอการตั้งค่า']].map((x,i)=>`<div class="listitem"><div class="person"><div class="kpiicon">▤</div><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div></div><span class="tag ${i===2?'orange':'green'}">${i===2?'Pending':'Read Only'}</span></div>`).join('')}<p class="muted">แอปไม่สามารถแก้ไขหรือลบข้อมูลใน Google Sheets ได้</p></div>`}
 function dropdowns(){return head('Dropdown Settings','จัดการตัวเลือก Global · Admin Only')+`<div class="grid panelgrid">${[['Assignee','Preview · Pek · Dew · Apple · P’Vandar'],['Work Type','Content Plan · Artwork · VDO · Report'],['Media Type','Video · Artwork · Story · Reels'],['Content Type','Shop · Engagement · Awareness · Review'],['Task Status','Planning · In Progress · Ready for QC · Approved']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn" onclick="showToast('ตัวอย่างจัดการ '+ '${x[0]}')">จัดการตัวเลือก</button></div>`).join('')}</div>`}
 function permissions(){return head('Roles & Permissions','เปิด–ปิดสิทธิ์รายบุคคล · Admin Only')+`<div class="card"><h3>กำหนดสิทธิ์สมาชิก</h3>${[['Pek','ดู Dashboard',true],['Pek','ดู Reports',true],['Pek','จัดการ Team Assignment',false],['Dew','ดู Reports',false],['Apple','ดู Calendar',true],['Preview','ดูข้อมูลทุกลูกค้า',true]].map(x=>`<div class="listitem"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><input class="switch" type="checkbox" ${x[2]?'checked':''} onchange="showToast('บันทึกตัวอย่างการเปลี่ยนสิทธิ์')"></div>`).join('')}</div>`}
-function render(page){
- if(!currentUser || !currentProfile){return;}
- if(ADMIN_PAGES.has(page) && currentProfile.role !== 'admin'){showToast('คุณไม่มีสิทธิ์เข้าถึงเมนูนี้');page='dashboard';}
- current=page;document.getElementById('crumb').textContent=pages[page]||'Menu';
- document.querySelectorAll('[data-page]').forEach(b=>{
-   const adminOnly=ADMIN_PAGES.has(b.dataset.page);
-   b.classList.toggle('hidden',adminOnly && currentProfile.role!=='admin');
-   b.classList.toggle('active',b.dataset.page===page);
- });
- let f={dashboard,tasks:tasksPage,calendar:calendarPage,notifications,reports,assignment,users,sheets,dropdowns,permissions};
- document.getElementById('content').innerHTML=(f[page]||dashboard)();
- if(page==='more'){showToast('เมนูเพิ่มเติมอยู่ในแถบด้านข้างบน PC');render('dashboard');}
-}
+function render(page){current=page;document.getElementById('crumb').textContent=pages[page]||'Menu';document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let f={dashboard,tasks:tasksPage,calendar:calendarPage,notifications,reports,assignment,users,sheets,dropdowns,permissions};document.getElementById('content').innerHTML=(f[page]||dashboard)();if(page==='more'){showToast('เมนูเพิ่มเติมอยู่ในแถบด้านข้างบน PC');render('dashboard')}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.page)));
-function setLoginMessage(message,isError=false){const el=document.getElementById('loginMessage');el.textContent=message;el.style.color=isError?'#c0392b':'';}
-async function loadProfile(user){
- const {data,error}=await sb.from('profiles').select('id,email,display_name,role,is_active').eq('id',user.id).single();
- if(error) throw new Error('อ่านโปรไฟล์ไม่สำเร็จ: '+error.message);
- if(!data || data.is_active!==true) throw new Error('บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อ Admin');
- if(!['admin','team'].includes(data.role)) throw new Error('ไม่พบสิทธิ์ผู้ใช้งานที่ถูกต้อง');
- return data;
-}
-function showAuthenticatedApp(user,profile){
- currentUser=user;currentProfile=profile;
- document.getElementById('login').classList.add('hidden');
- document.getElementById('app').classList.remove('hidden');
- const display=profile.display_name || profile.email || user.email;
- document.getElementById('usernameLabel').textContent=(profile.role==='admin'?'Admin':'Team')+' · '+display;
- document.getElementById('userAvatar').textContent=(display||'M').trim().charAt(0).toUpperCase();
- render('dashboard');
-}
-async function signIn(){
- const email=document.getElementById('loginUser').value.trim();
- const password=document.getElementById('loginPass').value;
- const button=document.getElementById('loginButton');
- if(!email || !password){setLoginMessage('กรุณากรอกอีเมลและรหัสผ่าน',true);return;}
- button.disabled=true;button.textContent='กำลังเข้าสู่ระบบ…';setLoginMessage('กำลังตรวจสอบบัญชี…');
- try{
-   const {data,error}=await sb.auth.signInWithPassword({email,password});
-   if(error) throw error;
-   const profile=await loadProfile(data.user);
-   showAuthenticatedApp(data.user,profile);
- }catch(error){
-   await sb.auth.signOut();
-   setLoginMessage(error.message || 'เข้าสู่ระบบไม่สำเร็จ',true);
- }finally{button.disabled=false;button.textContent='เข้าสู่ระบบ';}
-}
-async function signOut(){await sb.auth.signOut();currentUser=null;currentProfile=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('loginPass').value='';setLoginMessage('ออกจากระบบแล้ว');}
-async function restoreSession(){
- try{
-   const {data:{session}}=await sb.auth.getSession();
-   if(session?.user){const profile=await loadProfile(session.user);showAuthenticatedApp(session.user,profile);}
- }catch(error){await sb.auth.signOut();setLoginMessage(error.message || 'กรุณาเข้าสู่ระบบอีกครั้ง',true);}
-}
-sb.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_OUT'){currentUser=null;currentProfile=null;}
-});
-restoreSession();
+function enterApp(){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render('dashboard')}
 function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
 </script></body></html>
