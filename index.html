@@ -5,105 +5,17 @@
 <title>MKD Work Management</title>
 <style>
 :root{--green:#075b43;--green2:#0b9565;--mint:#e9f7f1;--ink:#172522;--muted:#71817b;--line:#e5ece8;--bg:#f5f8f6;--white:#fff;--orange:#f59e0b;--red:#dc5454;--blue:#3985d6;--purple:#8b65c7;--shadow:0 8px 28px rgba(20,55,42,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:252px;background:linear-gradient(160deg,#064b39,#063b32);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 28px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#b8f36a,#0dbb79);display:grid;place-items:center;color:#064b39;font-weight:900;font-size:20px}.brand b{font-size:16px;line-height:1.15}.brand small{display:block;color:#b8d8cb;font-size:11px;margin-top:4px}.navlabel{font-size:10px;letter-spacing:1.2px;color:#8bb9a8;padding:12px 12px 7px}.nav button{width:100%;display:flex;align-items:center;gap:12px;color:#d9eee6;background:transparent;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:13px}.nav button.active,.nav button:hover{background:#0b9565;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff26;padding:15px 8px 0;color:#b8d8cb;font-size:11px}.main{margin-left:252px;width:calc(100% - 252px);padding:22px 26px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px}.search{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;width:250px;color:var(--muted)}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;position:relative}.dot{width:7px;height:7px;background:#e34e4e;border-radius:50%;position:absolute;right:8px;top:7px}.userpill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9f1e6;color:#075b43;font-weight:700}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}.pagehead h1{font-size:25px;margin:0 0 5px}.pagehead p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px}.btn{padding:9px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px}.btn.primary{background:var(--green2);border-color:var(--green2);color:#fff}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.kpi{display:flex;gap:12px;align-items:center}.kpiicon{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green2);font-size:18px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:24px;margin-top:2px}.two{grid-template-columns:1.15fr 1fr 1fr;margin-bottom:15px}.card h3{margin:0 0 13px;font-size:14px}.statusrow{display:flex;align-items:center;gap:8px;font-size:11px;margin:10px 0}.statusrow .bar{height:7px;background:#edf2ef;border-radius:9px;flex:1;overflow:hidden}.statusrow .bar i{display:block;height:100%;border-radius:9px;background:#16a36b}.statusrow b{width:25px;text-align:right}.deadline{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:11px}.datebox{background:#fff0ef;color:#d94c4c;border-radius:9px;padding:6px 8px;text-align:center;min-width:45px;font-weight:700}.datebox small{display:block;font-size:9px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select,.filters input,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;font-size:12px;color:#43534d}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}.table th{text-align:left;background:#f3f8f5;color:#5a6b64;padding:11px 10px;font-weight:700}.table td{padding:12px 10px;border-bottom:1px solid #edf1ef}.table tr:last-child td{border:0}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#eaf4ff;color:#2875bc;font-size:10px}.tag.orange{background:#fff4db;color:#a66b00}.tag.green{background:#e6f7ed;color:#16804e}.tag.purple{background:#f1eaff;color:#7852b2}.tag.gray{background:#eef1f0;color:#64716c}.muted{color:var(--muted)}.panelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.listitem{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.listitem:last-child{border:0}.person{display:flex;align-items:center;gap:9px}.switch{appearance:none;width:34px;height:19px;background:#cbd5d0;border-radius:20px;position:relative;cursor:pointer;vertical-align:middle}.switch:checked{background:#0b9565}.switch:before{content:"";position:absolute;width:15px;height:15px;top:2px;left:2px;background:#fff;border-radius:50%;transition:.15s}.switch:checked:before{left:17px}.hidden{display:none!important}.mobilebar,.mobilemenu{display:none}.notice{padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;font-size:12px}.notice .nicon{width:30px;height:30px;border-radius:10px;background:#fff3e0;display:grid;place-items:center}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:72px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;font-size:10px}.day b{display:block;margin-bottom:7px}.day em{display:block;background:#e8f6ef;color:#08744e;border-radius:5px;padding:3px;margin:3px 0;font-style:normal;overflow:hidden}.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#064b39,#0b9565);padding:20px}.loginbox{background:#fff;border-radius:20px;padding:30px;width:min(390px,100%);box-shadow:0 20px 60px #003b2b55}.loginbox h1{margin:0 0 5px}.loginbox p{color:var(--muted);font-size:12px}.loginbox input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0}.loginbox button{width:100%;margin-top:10px}.toast{position:fixed;bottom:20px;right:20px;background:#173d31;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;display:none;z-index:50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:252px;background:linear-gradient(160deg,#064b39,#063b32);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 28px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#b8f36a,#0dbb79);display:grid;place-items:center;color:#064b39;font-weight:900;font-size:20px}.brand b{font-size:16px;line-height:1.15}.brand small{display:block;color:#b8d8cb;font-size:11px;margin-top:4px}.navlabel{font-size:10px;letter-spacing:1.2px;color:#8bb9a8;padding:12px 12px 7px}.nav button{width:100%;display:flex;align-items:center;gap:12px;color:#d9eee6;background:transparent;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:13px}.nav button.active,.nav button:hover{background:#0b9565;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff26;padding:15px 8px 0;color:#b8d8cb;font-size:11px}.main{margin-left:252px;width:calc(100% - 252px);padding:22px 26px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px}.search{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;width:250px;color:var(--muted)}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;position:relative}.dot{width:7px;height:7px;background:#e34e4e;border-radius:50%;position:absolute;right:8px;top:7px}.userpill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9f1e6;color:#075b43;font-weight:700}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 18px}.pagehead h1{font-size:25px;margin:0 0 5px}.pagehead p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px}.btn{padding:9px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:12px}.btn.primary{background:var(--green2);border-color:var(--green2);color:#fff}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.kpi{display:flex;gap:12px;align-items:center}.kpiicon{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green2);font-size:18px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;font-size:24px;margin-top:2px}.two{grid-template-columns:1.15fr 1fr 1fr;margin-bottom:15px}.card h3{margin:0 0 13px;font-size:14px}.statusrow{display:flex;align-items:center;gap:8px;font-size:11px;margin:10px 0}.statusrow .bar{height:7px;background:#edf2ef;border-radius:9px;flex:1;overflow:hidden}.statusrow .bar i{display:block;height:100%;border-radius:9px;background:#16a36b}.statusrow b{width:25px;text-align:right}.deadline{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:11px}.datebox{background:#fff0ef;color:#d94c4c;border-radius:9px;padding:6px 8px;text-align:center;min-width:45px;font-weight:700}.datebox small{display:block;font-size:9px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters select,.filters input,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;font-size:12px;color:#43534d}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}.table th{text-align:left;background:#f3f8f5;color:#5a6b64;padding:11px 10px;font-weight:700}.table td{padding:12px 10px;border-bottom:1px solid #edf1ef}.table tr:last-child td{border:0}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#eaf4ff;color:#2875bc;font-size:10px}.tag.orange{background:#fff4db;color:#a66b00}.tag.green{background:#e6f7ed;color:#16804e}.tag.purple{background:#f1eaff;color:#7852b2}.tag.gray{background:#eef1f0;color:#64716c}.muted{color:var(--muted)}.panelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.listitem{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.listitem:last-child{border:0}.person{display:flex;align-items:center;gap:9px}.switch{appearance:none;width:34px;height:19px;background:#cbd5d0;border-radius:20px;position:relative;cursor:pointer;vertical-align:middle}.switch:checked{background:#0b9565}.switch:before{content:"";position:absolute;width:15px;height:15px;top:2px;left:2px;background:#fff;border-radius:50%;transition:.15s}.switch:checked:before{left:17px}.hidden{display:none!important}.mobilebar,.mobilemenu{display:none}.notice{padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;font-size:12px}.notice .nicon{width:30px;height:30px;border-radius:10px;background:#fff3e0;display:grid;place-items:center}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:72px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;font-size:10px}.day b{display:block;margin-bottom:7px}.day em{display:block;background:#e8f6ef;color:#08744e;border-radius:5px;padding:3px;margin:3px 0;font-style:normal;overflow:hidden}.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#064b39,#0b9565);padding:20px}.loginbox{background:#fff;border-radius:20px;padding:30px;width:min(390px,100%);box-shadow:0 20px 60px #003b2b55}.loginbox h1{margin:0 0 5px}.loginbox p{color:var(--muted);font-size:12px}.loginbox input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0}.loginbox button{width:100%;margin-top:10px}.loginbox button:disabled{opacity:.65;cursor:wait}.toast{position:fixed;bottom:20px;right:20px;background:#173d31;color:#fff;padding:12px 16px;border-radius:10px;font-size:12px;display:none;z-index:50}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.two .card:last-child{grid-column:span 2}}
 @media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px 13px 85px}.topbar{margin-bottom:16px}.search{display:none}.pagehead{align-items:flex-start;gap:10px}.pagehead h1{font-size:21px}.pagehead p{font-size:11px}.actions .btn:not(.primary){display:none}.kpis{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:13px;border-radius:13px}.kpi{gap:8px}.kpiicon{width:32px;height:32px}.kpi strong{font-size:20px}.two{grid-template-columns:1fr}.two .card:last-child{grid-column:auto}.panelgrid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}.mobilebar button{background:transparent;color:#6d7d76;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobilebar button.active{color:#08744e;font-weight:700}.mobilebar span{font-size:18px}.mobilemenu{display:block}.filters select{flex:1;min-width:125px}.table{min-width:820px}.userpill .username{display:none}.calendar .day{min-height:55px;padding:5px}.day em{font-size:8px}.topright{gap:6px}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// Supabase Auth integration: preserves v0.1 UI Reference and uses the existing project.
-const SUPABASE_URL = 'https://oeelmgawbtapudyltxss.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1xRPhSJ1qUxsXoswKsiJHw_uIQhUHhc';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let currentUser = null;
-let currentProfile = null;
-const ADMIN_PAGES = new Set(['assignment','users','sheets','dropdowns','permissions']);
 
-function setLoginMessage(message,isError=false){
- const el=document.getElementById('loginMessage');
- el.textContent=message;
- el.style.color=isError?'#c0392b':'';
-}
-async function loadProfile(user){
- const {data,error}=await sb.from('profiles')
-   .select('id,email,display_name,role,is_active')
-   .eq('id',user.id).single();
- if(error) throw new Error('อ่านโปรไฟล์ไม่สำเร็จ: '+error.message);
- if(!data || data.is_active!==true) throw new Error('บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อ Admin');
- if(!['admin','team'].includes(data.role)) throw new Error('ไม่พบสิทธิ์ผู้ใช้งานที่ถูกต้อง');
- return data;
-}
-function showAuthenticatedApp(user,profile){
- currentUser=user; currentProfile=profile;
- document.getElementById('login').classList.add('hidden');
- document.getElementById('app').classList.remove('hidden');
- const display=profile.display_name || profile.email || user.email;
- const nameEl=document.getElementById('usernameLabel');
- const avatarEl=document.getElementById('userAvatar');
- if(nameEl) nameEl.textContent=(profile.role==='admin'?'Admin':'Team')+' · '+display;
- if(avatarEl) avatarEl.textContent=(display||'M').trim().charAt(0).toUpperCase();
- render('dashboard');
-}
-async function signIn(){
- const email=document.getElementById('loginUser').value.trim();
- const password=document.getElementById('loginPass').value;
- const button=document.getElementById('loginButton');
- if(!email || !password){setLoginMessage('กรุณากรอกอีเมลและรหัสผ่าน',true);return;}
- button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ…';
- setLoginMessage('กำลังตรวจสอบบัญชี…');
- try{
-   const {data,error}=await sb.auth.signInWithPassword({email,password});
-   if(error) throw error;
-   const profile=await loadProfile(data.user);
-   showAuthenticatedApp(data.user,profile);
- }catch(error){
-   await sb.auth.signOut();
-   setLoginMessage(error.message || 'เข้าสู่ระบบไม่สำเร็จ',true);
- }finally{
-   button.disabled=false; button.textContent='เข้าสู่ระบบ';
- }
-}
-async function signOut(){
- await sb.auth.signOut();
- currentUser=null; currentProfile=null;
- document.getElementById('app').classList.add('hidden');
- document.getElementById('login').classList.remove('hidden');
- document.getElementById('loginPass').value='';
- setLoginMessage('ออกจากระบบแล้ว');
-}
-async function restoreSession(){
- try{
-   const {data:{session}}=await sb.auth.getSession();
-   if(session?.user){
-     const profile=await loadProfile(session.user);
-     showAuthenticatedApp(session.user,profile);
-   }
- }catch(error){
-   await sb.auth.signOut();
-   setLoginMessage(error.message || 'กรุณาเข้าสู่ระบบอีกครั้ง',true);
- }
-}
-sb.auth.onAuthStateChange((event)=>{
- if(event==='SIGNED_OUT'){currentUser=null;currentProfile=null;}
-});
-restoreSession();
-
-// Protect Admin navigation at UI level. Backend RLS/policies remain mandatory.
-const originalRender = render;
-render = function(page){
- if(ADMIN_PAGES.has(page) && currentProfile?.role!=='admin'){
-   showToast('เมนูนี้สำหรับ Admin เท่านั้น');
-   return originalRender('dashboard');
- }
- return originalRender(page);
-};
-
-</script>
 </head>
 <body>
 <div id="login" class="login">
  <div class="loginbox"><div class="brandmark">M</div><h1>MKD Work Management</h1><p>ระบบติดตามงานและแจ้งเตือนทีม Digital Marketing</p>
  <label>อีเมล</label><input id="loginUser" type="email" autocomplete="username" placeholder="กรอกอีเมลที่ได้รับสิทธิ์">
- <label>รหัสผ่าน</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน Supabase">
+ <label>รหัสผ่าน</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน Supabase" onkeydown="if(event.key==='Enter') signIn()">
  <button id="loginButton" class="btn primary" onclick="signIn()">เข้าสู่ระบบ</button><p id="loginMessage" class="muted" role="status">เข้าสู่ระบบด้วยบัญชีที่ผู้ดูแลสร้างไว้</p></div>
 </div>
 <div id="app" class="app hidden">
@@ -294,4 +206,99 @@ function render(page){current=page;document.getElementById('crumb').textContent=
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.page)));
 function enterApp(){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render('dashboard')}
 function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
-</script></body></html>
+</script>
+<script>
+// Supabase Auth integration: preserves v0.1 UI Reference and uses the existing project.
+const SUPABASE_URL = 'https://oeelmgawbtapudyltxss.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1xRPhSJ1qUxsXoswKsiJHw_uIQhUHhc';
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  console.error('Supabase SDK โหลดไม่สำเร็จ');
+}
+const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let currentUser = null;
+let currentProfile = null;
+const ADMIN_PAGES = new Set(['assignment','users','sheets','dropdowns','permissions']);
+
+function setLoginMessage(message,isError=false){
+ const el=document.getElementById('loginMessage');
+ el.textContent=message;
+ el.style.color=isError?'#c0392b':'';
+}
+async function loadProfile(user){
+ if(!sb) throw new Error('โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ');
+ const {data,error}=await sb.from('profiles')
+   .select('id,email,display_name,role,is_active')
+   .eq('id',user.id).single();
+ if(error) throw new Error('อ่านโปรไฟล์ไม่สำเร็จ: '+error.message);
+ if(!data || data.is_active!==true) throw new Error('บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อ Admin');
+ if(!['admin','team'].includes(data.role)) throw new Error('ไม่พบสิทธิ์ผู้ใช้งานที่ถูกต้อง');
+ return data;
+}
+function showAuthenticatedApp(user,profile){
+ currentUser=user; currentProfile=profile;
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ const display=profile.display_name || profile.email || user.email;
+ const nameEl=document.getElementById('usernameLabel');
+ const avatarEl=document.getElementById('userAvatar');
+ if(nameEl) nameEl.textContent=(profile.role==='admin'?'Admin':'Team')+' · '+display;
+ if(avatarEl) avatarEl.textContent=(display||'M').trim().charAt(0).toUpperCase();
+ render('dashboard');
+}
+async function signIn(){
+ if(!sb){setLoginMessage('ระบบเชื่อมต่อยังโหลดไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ',true);return;}
+ const email=document.getElementById('loginUser').value.trim();
+ const password=document.getElementById('loginPass').value;
+ const button=document.getElementById('loginButton');
+ if(!email || !password){setLoginMessage('กรุณากรอกอีเมลและรหัสผ่าน',true);return;}
+ button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ…';
+ setLoginMessage('กำลังตรวจสอบบัญชี…');
+ try{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   const profile=await loadProfile(data.user);
+   showAuthenticatedApp(data.user,profile);
+ }catch(error){
+   await sb.auth.signOut();
+   setLoginMessage(error.message || 'เข้าสู่ระบบไม่สำเร็จ',true);
+ }finally{
+   button.disabled=false; button.textContent='เข้าสู่ระบบ';
+ }
+}
+async function signOut(){
+ if(sb) await sb.auth.signOut();
+ currentUser=null; currentProfile=null;
+ document.getElementById('app').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+ document.getElementById('loginPass').value='';
+ setLoginMessage('ออกจากระบบแล้ว');
+}
+async function restoreSession(){
+ try{
+   const {data:{session}}=await sb.auth.getSession();
+   if(session?.user){
+     const profile=await loadProfile(session.user);
+     showAuthenticatedApp(session.user,profile);
+   }
+ }catch(error){
+   await sb.auth.signOut();
+   setLoginMessage(error.message || 'กรุณาเข้าสู่ระบบอีกครั้ง',true);
+ }
+}
+if(sb) sb.auth.onAuthStateChange((event)=>{
+ if(event==='SIGNED_OUT'){currentUser=null;currentProfile=null;}
+});
+restoreSession();
+
+// Protect Admin navigation at UI level. Backend RLS/policies remain mandatory.
+const originalRender = render;
+render = function(page){
+ if(ADMIN_PAGES.has(page) && currentProfile?.role!=='admin'){
+   showToast('เมนูนี้สำหรับ Admin เท่านั้น');
+   return originalRender('dashboard');
+ }
+ return originalRender(page);
+};
+
+</script>
+<script>window.signIn = signIn; window.signOut = signOut;</script></body></html>
